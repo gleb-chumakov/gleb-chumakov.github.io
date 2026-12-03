@@ -25,7 +25,7 @@
     display: flex; justify-content: space-between; align-items: center;
     padding: 0 3rem; height: 60px; z-index: 100;
   }
-  .nav-logo { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.1rem; letter-spacing: 0.03em; }
+  .nav-logo { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.1rem; letter-spacing: 0.03em; text-decoration: none; }
   .nav-links { display: flex; gap: 2rem; list-style: none; }
   .nav-links a {
     color: rgba(255,255,255,0.7); text-decoration: none;
@@ -93,7 +93,7 @@
   .btn-outline:hover { border-color: rgba(255,255,255,0.7); color: #fff; }
 
   /* SECTIONS */
-  section { padding: 5rem 3rem; }
+  section { padding: 5rem 3rem; scroll-margin-top: 60px; }
   .section-label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.75rem; }
   .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--navy); margin-bottom: 3rem; line-height: 1.2; }
   .section-title.light { color: #fff; }
@@ -145,22 +145,51 @@
 
   /* PROJECTS */
   .projects { background: var(--navy); }
-  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 900px; }
+  .projects-intro { color: rgba(255,255,255,0.55); font-weight: 300; margin: -1.75rem 0 2.5rem; max-width: 560px; font-size: 0.95rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem; max-width: 980px; }
   .project-card {
     background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-    padding: 2rem; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; overflow: hidden;
     transition: border-color 0.3s, transform 0.3s;
   }
   .project-card:hover { border-color: var(--gold); transform: translateY(-4px); }
-  .project-card.coming-soon { opacity: 0.5; }
-  .project-tag {
-    display: inline-block; background: var(--gold); color: #fff;
-    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 0.2rem 0.6rem; margin-bottom: 1rem; font-weight: 500;
+  .project-thumb {
+    display: block; height: 230px; overflow: hidden; background: #fff;
+    border-bottom: 3px solid var(--gold); position: relative;
   }
-  .project-tag.soon { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.5); }
-  .project-title { font-weight: 500; color: #fff; font-size: 1rem; margin-bottom: 0.5rem; }
-  .project-desc { font-size: 0.85rem; color: rgba(255,255,255,0.5); font-weight: 300; line-height: 1.6; }
+  .project-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.4s; }
+  .project-card:hover .project-thumb img { transform: scale(1.03); }
+  .project-thumb.placeholder {
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 12px, rgba(255,255,255,0.06) 12px 24px);
+    display: flex; align-items: center; justify-content: center; border-bottom-color: rgba(255,255,255,0.15);
+  }
+  .project-thumb.placeholder span { font-size: 2.5rem; color: rgba(255,255,255,0.35); }
+  .project-card.coming-soon { opacity: 0.75; }
+  .project-body { padding: 1.5rem 1.75rem 1.75rem; display: flex; flex-direction: column; flex: 1; }
+  .project-tag {
+    align-self: flex-start; background: var(--gold); color: #fff;
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.2rem 0.6rem; margin-bottom: 0.9rem; font-weight: 500;
+  }
+  .project-tag.soon { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); }
+  .project-title { font-family: 'Playfair Display', serif; font-weight: 700; color: #fff; font-size: 1.12rem; line-height: 1.3; margin-bottom: 0.6rem; }
+  .project-desc { font-size: 0.85rem; color: rgba(255,255,255,0.6); font-weight: 300; line-height: 1.65; margin-bottom: 1.25rem; }
+  .project-link {
+    margin-top: auto; align-self: flex-start; color: var(--gold); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+    border-bottom: 1px solid transparent; transition: border-color 0.2s;
+  }
+  .project-link:hover { border-bottom-color: var(--gold); }
+  .wide-card { grid-column: 1 / -1; flex-direction: row; }
+  .wide-card .project-thumb { flex: 1.6; height: 340px; min-height: 0; border-bottom: none; border-right: 3px solid var(--gold); }
+  .wide-card .project-body { flex: 1; justify-content: center; }
+  .wide-card .project-link { margin-top: 0.25rem; }
+  .video-card { grid-column: 1 / -1; flex-direction: row; }
+  .video-card:hover { transform: none; }
+  .project-video { flex: 1.6; background: #000; border-right: 3px solid var(--gold); min-width: 0; }
+  .project-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .video-card .project-body { flex: 1; justify-content: center; }
+  .video-card .project-link { margin-top: 0.25rem; }
 
   /* CONTACT */
   .contact { background: var(--cream); }
@@ -179,10 +208,14 @@
 
   /* MOBILE */
   @media (max-width: 768px) {
-    nav { padding: 0 1.5rem; }
-    .nav-logo { font-size: 0.9rem; }
-    .nav-links { gap: 0.8rem; }
-    .nav-links a { font-size: 0.68rem; letter-spacing: 0.04em; }
+    nav { padding: 0 0.75rem; justify-content: center; }
+    .nav-logo { display: none; }
+    .nav-links { gap: 0.7rem; overflow-x: auto; }
+    .nav-links a { font-size: 0.62rem; letter-spacing: 0.03em; }
+    .project-thumb { height: 200px; }
+    .video-card, .wide-card { flex-direction: column; }
+    .wide-card .project-thumb { height: 200px; min-height: 0; border-right: none; border-bottom: 3px solid var(--gold); }
+    .project-video { border-right: none; border-bottom: 3px solid var(--gold); }
 
     .hero { padding: 100px 1.5rem 3rem; }
     .hero-content { flex-direction: column-reverse; align-items: center; gap: 2.5rem; text-align: center; }
@@ -204,8 +237,9 @@
 <body>
 
 <nav>
-  <span class="nav-logo">Gleb Chumakov</span>
+  <a class="nav-logo" href="#home">Gleb Chumakov</a>
   <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
@@ -220,7 +254,7 @@
     <div class="hero-inner">
       <span class="hero-tag">Sport Management · Business Development</span>
       <h1>Gleb<br><span>Chumakov</span></h1>
-      <p class="hero-desc">International student from Moscow, currently building a career on the business side of sports. Based in New York City — interning at Brooklyn FC, aiming for the front office.</p>
+      <p class="hero-desc">International student from Moscow, currently building a career on the business side of sports. Former Business Development Intern at Brooklyn FC, now studying at Syracuse and aiming for the front office.</p>
       <div class="hero-cta">
         <a href="#experience" class="btn btn-primary">View Experience</a>
         <a href="#contact" class="btn btn-outline">Get in Touch</a>
@@ -240,11 +274,11 @@
     <div class="about-text">
       <p>I'm a <strong>Sport Management student at Syracuse University's Falk College</strong>, originally from Moscow, Russia. Growing up immersed in sports across different cultures gave me a global lens I bring into every role.</p>
       <p>My interests are in <strong>operations, business development, and team management</strong> — markets like NBA Europe and NBA USA are where I see myself making an impact long-term.</p>
-      <p>Whether organizing events for the Russian Tennis Federation, running game-day operations at Brooklyn FC, or founding a 50-member student organization from scratch — I'm someone who builds things.</p>
+      <p>Whether organizing events for the Russian Tennis Federation, running game-day operations at Brooklyn FC, or founding a 30+ member student organization from scratch — I'm someone who builds things.</p>
     </div>
     <div class="stats-grid">
-      <div class="stat"><div class="stat-num">3×</div><div class="stat-label">Dean's List honoree</div></div>
-      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Members in org I founded</div></div>
+      <div class="stat"><div class="stat-num">4×</div><div class="stat-label">Dean's List honoree</div></div>
+      <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Members in org I founded</div></div>
       <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Event participants served</div></div>
       <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Years around sport ops</div></div>
     </div>
@@ -279,7 +313,7 @@
     <div class="skill-card">
       <div class="skill-icon">🤝</div>
       <div class="skill-title">Leadership & Community</div>
-      <div class="skill-desc">Founded and scaled a 50-member student organization. Led executive board operations, delegation, and event planning.</div>
+      <div class="skill-desc">Founded and scaled a 30+ member student organization. Led executive board operations, delegation, and event planning.</div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">💼</div>
@@ -295,11 +329,11 @@
   <h2 class="section-title">Experience</h2>
   <div class="exp-list">
     <div class="exp-item">
-      <div class="exp-date">2025 – Present</div>
+      <div class="exp-date">May – Aug 2026</div>
       <div>
-        <div class="exp-org">Brooklyn FC · New York City</div>
+        <div class="exp-org">Brooklyn FC · Brooklyn, NY</div>
         <div class="exp-role">Business Development Intern</div>
-        <div class="exp-desc">Working on activations, game-day operations, partnerships, and sales for a professional soccer club in NYC.</div>
+        <div class="exp-desc">Planned and helped run fan-facing events including Beach Day, Caribbean Night, and Fan Appreciation Night, each drawing 1,200+ attendees. Recruited 20+ youth dancers for a halftime show, built a 35+ organization community outreach list, benchmarked MLS season ticket bundles, and researched local partnership prospects.</div>
       </div>
     </div>
     <div class="exp-item">
@@ -307,23 +341,23 @@
       <div>
         <div class="exp-org">Syracuse University</div>
         <div class="exp-role">Founder & President — Russian Speaking Student Association</div>
-        <div class="exp-desc">Founded and led a cultural organization serving 50+ Russian-speaking and international students. Directed executive board operations, managed university funding, and organized cultural events.</div>
+        <div class="exp-desc">Founded a university-recognized cultural organization of 30+ Russian-speaking and international students. Lead the executive board and manage event logistics, university funding, and campus partnerships, including Russian, Soviet, and Georgian dinners and off-campus trips.</div>
       </div>
     </div>
     <div class="exp-item">
       <div class="exp-date">Aug 2025 – Present</div>
       <div>
         <div class="exp-org">Falk College of Sport · Syracuse University</div>
-        <div class="exp-role">Front Desk & Dean's Office Assistant</div>
-        <div class="exp-desc">Supported event planning, managed departmental communications, and provided front-line administrative support across the Sport Management department and Dean's Office.</div>
+        <div class="exp-role">Office Student Assistant — Sport Management Front Desk & Dean's Office</div>
+        <div class="exp-desc">Support event planning and execution for Dean's Office academic, professional, and community programming. Manage internship postings on the Sport Management Blackboard and provide front-line student support and administrative operations across both offices.</div>
       </div>
     </div>
     <div class="exp-item">
       <div class="exp-date">Apr 2024 – Present</div>
       <div>
         <div class="exp-org">Sports Management Club · Syracuse University</div>
-        <div class="exp-role">Volunteering & PR Committee Member</div>
-        <div class="exp-desc">Directed the club's annual promotional podcast — scripting, filming, and on-site coordination. Produced and edited content in Adobe Premiere Pro.</div>
+        <div class="exp-role">Volunteering & PR Committee Member — Annual Charity Sports Auction</div>
+        <div class="exp-desc">Directed production of the club's annual promotional podcast — scripting, filming, and on-site coordination — and edited it in Adobe Premiere Pro. Help organize the annual charity basketball tournament and create advertisement flyers.</div>
       </div>
     </div>
     <div class="exp-item">
@@ -331,15 +365,15 @@
       <div>
         <div class="exp-org">Russian Tennis Federation · Moscow</div>
         <div class="exp-role">Event Management & Accounting Intern</div>
-        <div class="exp-desc">Organized documents and logistics for 8 tennis tournaments. Managed merchandise supply for 500+ participants.</div>
+        <div class="exp-desc">Prepared and signed documents for 8 tournaments, created and supplied merchandise for 500+ children and adults, and assisted on 6 tennis game days.</div>
       </div>
     </div>
     <div class="exp-item">
-      <div class="exp-date">2019 – 2023</div>
+      <div class="exp-date">Aug 2019 – May 2023</div>
       <div>
         <div class="exp-org">Club Basketball · Moscow</div>
         <div class="exp-role">Recruiting & Team Managing Staff</div>
-        <div class="exp-desc">Built and managed an 80+ candidate recruitment pipeline each season. Developed social media content across Instagram, Telegram, and YouTube.</div>
+        <div class="exp-desc">Built 80+ candidate recruitment lists each preseason and managed in-season recruitment. Created social media content across Instagram, Telegram, and YouTube.</div>
       </div>
     </div>
     <div class="exp-item">
@@ -347,7 +381,7 @@
       <div>
         <div class="exp-org">Stremlenie Basketball Club · Moscow</div>
         <div class="exp-role">Seasonal Assistant Officiate</div>
-        <div class="exp-desc">Managed live scoring and player statistics for 100+ youth basketball games. Coordinated with referees, coaches, and table staff.</div>
+        <div class="exp-desc">Managed live scoring and player statistics for 100+ youth basketball games and coordinated with referees, coaches, and table staff.</div>
       </div>
     </div>
   </div>
@@ -362,7 +396,7 @@
     <div class="edu-degree">B.S. Sport Management · Finance Minor · Class of 2028</div>
     <ul class="edu-details">
       <li>David B. Falk College of Sport & Whitman School of Management</li>
-      <li>Dean's List: Fall '24, Spring '25, Fall '25</li>
+      <li>Dean's List: Fall '24, Spring '25, Fall '25, Spring '26</li>
       <li>Focus: business development, sponsorship, front office operations</li>
     </ul>
   </div>
@@ -372,32 +406,77 @@
 <section class="projects" id="projects">
   <div class="section-label">Academic work</div>
   <h2 class="section-title light">Projects</h2>
+  <p class="projects-intro">Selected work from WRT 307: Advanced Studio in Professional Writing, Fall 2026.</p>
   <div class="projects-grid">
-    <div class="project-card">
-      <span class="project-tag">Unit 1</span>
-      <div class="project-title">Onboarding Artifacts</div>
-      <div class="project-desc">Professional introduction materials developed as part of the course onboarding process.</div>
-    </div>
-    <div class="project-card">
-      <span class="project-tag">Unit 2</span>
-      <div class="project-title">Instructions Final Artifact</div>
-      <div class="project-desc">A technical writing project focused on clear, structured instructional communication.</div>
-    </div>
-    <div class="project-card coming-soon">
-      <span class="project-tag soon">Coming Soon</span>
-      <div class="project-title">Unit 3 — Proposal Final</div>
-      <div class="project-desc">Formal proposal project to be added upon completion.</div>
-    </div>
-    <div class="project-card coming-soon">
-      <span class="project-tag soon">Coming Soon</span>
-      <div class="project-title">Unit 4 — Formal Report</div>
-      <div class="project-desc">Formal report project to be added upon completion.</div>
-    </div>
-    <div class="project-card coming-soon">
-      <span class="project-tag soon">Coming Soon</span>
-      <div class="project-title">Unit 5 — Digital Presentation</div>
-      <div class="project-desc">Video presentation project to be added upon completion.</div>
-    </div>
+    <article class="project-card">
+      <a class="project-thumb" href="projects/unit1-cover-letter.pdf" target="_blank" rel="noopener" aria-label="Open Cover Letter — Miami HEAT Marketing & Game Ops Internship (PDF)">
+        <img src="projects/thumbs/unit1-cover-letter.jpg" alt="First page of Cover Letter — Miami HEAT Marketing & Game Ops Internship" loading="lazy">
+      </a>
+      <div class="project-body">
+        <span class="project-tag">Unit 1 · Onboarding</span>
+        <h3 class="project-title">Cover Letter — Miami HEAT Marketing & Game Ops Internship</h3>
+        <p class="project-desc">An application letter connecting my event operations, community outreach, and leadership experience to a sports marketing internship.</p>
+        <a class="project-link" href="projects/unit1-cover-letter.pdf" target="_blank" rel="noopener">View PDF · 1 page</a>
+      </div>
+    </article>
+    <article class="project-card">
+      <a class="project-thumb" href="projects/unit1-expense-receipts-memo.pdf" target="_blank" rel="noopener" aria-label="Open Memo — New Process for Submitting Expense Receipts (PDF)">
+        <img src="projects/thumbs/unit1-expense-receipts-memo.jpg" alt="First page of Memo — New Process for Submitting Expense Receipts" loading="lazy">
+      </a>
+      <div class="project-body">
+        <span class="project-tag">Unit 1 · Onboarding</span>
+        <h3 class="project-title">Memo — New Process for Submitting Expense Receipts</h3>
+        <p class="project-desc">A workplace memo that announces a new receipt-deadline policy to employees, written to keep a firm but friendly tone.</p>
+        <a class="project-link" href="projects/unit1-expense-receipts-memo.pdf" target="_blank" rel="noopener">View PDF · 1 page</a>
+      </div>
+    </article>
+    <article class="project-card">
+      <a class="project-thumb" href="projects/unit2-instructions-ux-memo.pdf" target="_blank" rel="noopener" aria-label="Open Instructions & UX Memo (PDF)">
+        <img src="projects/thumbs/unit2-instructions-ux-memo.jpg" alt="First page of Instructions & UX Memo" loading="lazy">
+      </a>
+      <div class="project-body">
+        <span class="project-tag">Unit 2 · Instructions</span>
+        <h3 class="project-title">Instructions & UX Memo</h3>
+        <p class="project-desc">A group project: step-by-step visual instructions for setting up an app account, plus a memo on our design choices and usability testing.</p>
+        <a class="project-link" href="projects/unit2-instructions-ux-memo.pdf" target="_blank" rel="noopener">View PDF · 3 pages</a>
+      </div>
+    </article>
+    <article class="project-card">
+      <a class="project-thumb" href="projects/unit3-proposal.pdf" target="_blank" rel="noopener" aria-label="Open Proposal — An Orange Value Menu at the JMA Wireless Dome (PDF)">
+        <img src="projects/thumbs/unit3-proposal.jpg" alt="First page of Proposal — An Orange Value Menu at the JMA Wireless Dome" loading="lazy">
+      </a>
+      <div class="project-body">
+        <span class="project-tag">Unit 3 · Proposal</span>
+        <h3 class="project-title">Proposal — An Orange Value Menu at the JMA Wireless Dome</h3>
+        <p class="project-desc">A proposal to SU Athletics for a small menu of $2–$3 concession staples so more families and students can afford to eat at games.</p>
+        <a class="project-link" href="projects/unit3-proposal.pdf" target="_blank" rel="noopener">View PDF · 5 pages</a>
+      </div>
+    </article>
+    <article class="project-card wide-card">
+      <a class="project-thumb" href="projects/unit4-formal-report.pdf" target="_blank" rel="noopener" aria-label="Open Report — Every Fan Eats: The Case for an Orange Value Menu (PDF)">
+        <img src="projects/thumbs/unit4-formal-report.jpg" alt="First page of Report — Every Fan Eats: The Case for an Orange Value Menu" loading="lazy">
+      </a>
+      <div class="project-body">
+        <span class="project-tag">Unit 4 · Formal Report</span>
+        <h3 class="project-title">Report — Every Fan Eats: The Case for an Orange Value Menu</h3>
+        <p class="project-desc">A 21-page formal report built on a 32-fan survey and secondary research, showing a value menu can work without losing concession revenue.</p>
+        <a class="project-link" href="projects/unit4-formal-report.pdf" target="_blank" rel="noopener">View PDF · 21 pages</a>
+      </div>
+    </article>
+    <article class="project-card video-card">
+      <div class="project-video">
+        <video controls preload="metadata" poster="projects/thumbs/unit5-poster.jpg" playsinline>
+          <source src="projects/unit5-digital-presentation.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="projects/unit5-digital-presentation.mp4">Download it here</a>.
+        </video>
+      </div>
+      <div class="project-body">
+        <span class="project-tag">Unit 5 · Digital Presentation</span>
+        <h3 class="project-title">Every Fan Eats — Narrated Slideshow</h3>
+        <p class="project-desc">A narrated IMRaD slideshow that presents the Unit 4 report: the case for an Orange Value Menu at the JMA Wireless Dome. Runs about 9 minutes.</p>
+        <a class="project-link" href="projects/unit5-digital-presentation.mp4" target="_blank" rel="noopener">Open video in new tab</a>
+      </div>
+    </article>
   </div>
 </section>
 
